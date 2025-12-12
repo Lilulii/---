@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>نتيجة التشعيب الداخلي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- بوكس النتيجة (مودال) -->
+    <div id="result-modal" class="result-modal">
+        <div class="result-modal-content">
+            <p class="result-modal-text">
+                تم ترشيح الطالب/ة لشعبة تكنولوجيا التعليم وفقًا لمجموعه/ها وترتيب رغباته/ها.
+            </p>
+            <button class="result-modal-btn" onclick="closeResultModal()">
+                موافق
+            </button>
+        </div>
+    </div>
+
+   
+    <div class="result-page">
+
+        <!-- ترويسة الطالب -->
+        <div class="student-header">
+            <div class="student-info">
+                <p><strong>الاسم:</strong> ليلى شريف عبدالله محمد</p>
+                <p><strong>القسم في الثانوية العامة:</strong> علمي علوم</p>
+                <p><strong>الشعبة:</strong> تكنولوجيا التعليم</p>
+                <p><strong>رقم الهاتف:</strong> 01206817296</p>
+            </div>
+        </div>
+
+        <!-- عنوان جدول المحاضرات -->
+        <h2 class="schedule-title">
+            جدول محاضرات شعبة (تكنولوجيا التعليم)
+        </h2>
+
+        <!-- صورة الجدول في النص -->
+        <div class="schedule-wrapper">
+            <img src="schedule.jpg" alt="جدول محاضرات شعبة تكنولوجيا التعليم" class="schedule-image">
+        </div>
+
+        <!-- ملاحظة أسفل الجدول -->
+        <p class="schedule-note">
+            لو واجهتك أي مشكلة يرجى الرجوع لشؤون الطلبة.
+        </p>
+
+    </div>
+
+    <script>
+        // عند فتح صفحة النتيجة يظهر المودال ويتفعّل البلر
+        window.addEventListener('load', () => {
+            const modal = document.getElementById('result-modal');
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.classList.add('blur-active');
+            }
+        });
+
+        function closeResultModal() {
+            const modal = document.getElementById('result-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.classList.remove('blur-active');
+            }
+        }
+    </script>
+
+</body>
+</html>

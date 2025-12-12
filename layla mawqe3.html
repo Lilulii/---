@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>التشعيب الداخلي لكلية التربية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- لوجو الموقع -->
+        <img src="logo.png.png" alt="شعار التشعيب الداخلي">
+
+        <!-- عنوان الموقع -->
+        <h1 style="font-size:34px; margin-bottom:28px;">
+            التشعيب الداخلي لأقسام كلية التربية العام
+        </h1>
+
+        <!-- نموذج رفع صورة بطاقة الترشيح -->
+        <form class="upload-form">
+            <label for="cardUpload" class="upload-button" style="padding:16px 40px; font-size:18px; min-width:320px; justify-content:center;">
+                <span class="arrow" style="font-size:20px;">▲</span>
+                <span>قم برفع صورة بطاقة الترشيح</span>
+            </label>
+            <input type="file" id="cardUpload" name="cardUpload" accept="image/*">
+        </form>
+
+        <!-- جملة مساعدة تحت الزر -->
+        <p style="margin-top:12px; font-size:14px; color:#666; text-align:center;">
+            تأكد أن الصورة واضحة وتظهر بيانات بطاقة الترشيح كاملة.
+        </p>
+    </div>
+
+    <script>
+        // أول ما المستخدم يختار ملف، ينتقل لصفحة الانتظار
+        const fileInput = document.getElementById('cardUpload');
+
+        fileInput.addEventListener('change', function () {
+            if (fileInput.files.length > 0) {
+                window.location.href = 'wait.html';
+            }
+        });
+    </script>
+
+</body>
+</html>

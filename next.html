@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>اختيار الرغبات - التشعيب الداخلي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="choices-page">
+
+        <!-- ترويسة الطالب -->
+        <div class="student-header">
+            <div class="student-info">
+                <p><strong>الاسم:</strong> ليلى شريف عبدالله محمد</p>
+                <p><strong>تاريخ الميلاد:</strong> 28 / 09 / 2005</p>
+                <p><strong>المؤهل (اسم المدرسة):</strong> جمال عبد الناصر الثانوية بالزقازيق</p>
+                <p><strong>المجموع:</strong> 301.5</p>
+                <p><strong>رقم الهاتف:</strong> 01206817296</p>
+                <p><strong>القسم في الثانوية العامة:</strong> علمي علوم</p>
+            </div>
+        </div>
+
+        <!-- صندوق السحب والإفلات للرغبات -->
+        <div class="drag-page">
+
+            <div class="drag-box">
+                <h2 class="drag-title">قم بترتيب رغباتك (علمي علوم)</h2>
+
+                <ul class="drag-list" id="dragList">
+                    <li class="drag-item" draggable="true"><span>الفيزياء</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>الكيمياء</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>العلوم البيولوجية والجيولوجية</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>تكنولوجيا التعليم</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>الاقتصاد المنزلي</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>اللغة العربية والدراسات الإسلامية</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>اللغة الألمانية</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>اللغة الفرنسية</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>اللغة الإنجليزية</span><span class="drag-rank"></span></li>
+                    <li class="drag-item" draggable="true"><span>التربية الخاصة</span><span class="drag-rank"></span></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- زر السهم يودّي للصفحة الأخيرة بعد ترتيب الرغبات -->
+        <button class="next-button" onclick="goToWaitPage()">
+            ←
+        </button>
+
+    </div>
+
+    <script>
+        const list = document.getElementById('dragList');
+        let draggedItem = null;
+
+        function updateRanks() {
+            const currentItems = list.querySelectorAll('.drag-item');
+            currentItems.forEach((item, index) => {
+                item.querySelector('.drag-rank').textContent = 'رغبة رقم ' + (index + 1);
+            });
+        }
+
+        // تفعيل السحب والإفلات لكل عنصر
+        function initDrag() {
+            const items = list.querySelectorAll('.drag-item');
+
+            items.forEach(item => {
+                item.addEventListener('dragstart', () => {
+                    draggedItem = item;
+                    item.classList.add('dragging');
+                });
+
+                item.addEventListener('dragend', () => {
+                    draggedItem = null;
+                    item.classList.remove('dragging');
+                    updateRanks();
+                });
+            });
+
+            list.addEventListener('dragover', e => {
+                e.preventDefault();
+                const afterElement = getDragAfterElement(list, e.clientY);
+                if (!draggedItem) return;
+                if (afterElement == null) {
+                    list.appendChild(draggedItem);
+                } else {
+                    list.insertBefore(draggedItem, afterElement);
+                }
+            });
+        }
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.drag-item:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        // عند فتح الصفحة: فعّلي السحب واحسبي الرتب
+        window.addEventListener('load', () => {
+            initDrag();
+            updateRanks();
+        });
+
+        // زر الانتقال
+        function goToWaitPage() {
+            window.location.href = 'wait2.html';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>انتظار النتيجة - التشعيب الداخلي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   
+    <div class="container">
+
+        <!-- نفس اللوجو والعنوان اللي في أول صفحة -->
+        <img src="logo.png.png" alt="شعار التشعيب الداخلي">
+
+        <h1>التشعيب الداخلي لأقسام كلية التربية العام</h1>
+
+        <!-- رسالة الانتظار + عداد -->
+        <div class="wait-message">
+            يرجى انتظار النتيجة لحين ظهورها
+            <span id="timer">10</span> ثانية
+        </div>
+
+        <!-- رابط الرجوع لتعديل الرغبات -->
+        <button class="back-link" onclick="goBackToChoices()">
+            الرجوع وتعديل الرغبات
+        </button>
+
+    </div>
+
+    <script>
+        let remaining = 10;
+        const timerSpan = document.getElementById('timer');
+
+        const intervalId = setInterval(() => {
+            remaining--;
+            if (remaining <= 0) {
+                clearInterval(intervalId);
+                window.location.href = 'result.html';
+            } else {
+                timerSpan.textContent = remaining;
+            }
+        }, 1000);
+
+        function goBackToChoices() {
+            clearInterval(intervalId);
+            window.location.href = 'next.html';
+        }
+    </script>
+
+</body>
+</html>

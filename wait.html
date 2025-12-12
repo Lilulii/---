@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>التشعيب الداخلي لكلية التربية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- نفس اللوجو -->
+        <img src="logo.png.png" alt="شعار التشعيب الداخلي" class="logo">
+
+        <!-- نفس العنوان -->
+        <h1>التشعيب الداخلي لأقسام كلية التربية العام</h1>
+
+        <!-- رسالة الانتظار + عدّاد -->
+        <p class="wait-message">
+            يرجى الانتظار حتى يتم التحقق من بطاقة الترشيح
+            <span id="timer-card">10</span> ثانية
+        </p>
+    </div>
+
+    <script>
+        let remainingCard = 10;
+        const timerSpanCard = document.getElementById('timer-card');
+
+        const intervalCard = setInterval(() => {
+            remainingCard--;
+            if (remainingCard <= 0) {
+                clearInterval(intervalCard);
+                window.location.href = 'video.html'; // الصفحة التالية
+            } else {
+                timerSpanCard.textContent = remainingCard;
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
